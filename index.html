@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>breath — Sustainable Activewear</title>
+
+  <style>
+    :root {
+      --green: #24372b;
+      --deep: #101610;
+      --cream: #eee6d3;
+      --sand: #d7c39d;
+      --gold: #c4a95f;
+      --grass: #78945f;
+      --grass-dark: #29472c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 20;
+      padding: 1.4rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      color: var(--cream);
+      mix-blend-mode: difference;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .nav a {
+      color: inherit;
+      text-decoration: none;
+      margin-left: 2rem;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(215,195,157,0.38), transparent 28%),
+        radial-gradient(circle at 50% 115%, rgba(196,169,95,0.28), transparent 34%),
+        linear-gradient(140deg, #17231b, #2b3d2e 58%, #e6dcc4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      padding: 2rem;
+    }
+
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .grass-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hedge-word {
+      font-family: Georgia, serif;
+      font-size: clamp(5rem, 17vw, 17rem);
+      font-weight: 400;
+      letter-spacing: -0.08em;
+      line-height: 0.85;
+      color: transparent;
+      background: linear-gradient(135deg, #9db779, #315532 55%, #7f985f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 22px 35px rgba(0,0,0,0.32));
+    }
+
+    .grass-blades {
+      position: absolute;
+      inset: -6% -2% 5% -2%;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.95;
+      mix-blend-mode: normal;
+    }
+
+    .blade {
+      position: absolute;
+      bottom: 12%;
+      width: 2px;
+      height: var(--h);
+      background: linear-gradient(to top, var(--grass-dark), var(--grass));
+      border-radius: 999px;
+      transform-origin: bottom center;
+      animation: growCut 4.8s ease-in-out infinite;
+      animation-delay: var(--d);
+    }
+
+    @keyframes growCut {
+      0% {
+        transform: scaleY(0.45) rotate(var(--r));
+        opacity: 0.55;
+      }
+      45% {
+        transform: scaleY(1.18) rotate(calc(var(--r) + 2deg));
+        opacity: 1;
+      }
+      60% {
+        transform: scaleY(0.72) rotate(var(--r));
+      }
+      100% {
+        transform: scaleY(0.45) rotate(var(--r));
+        opacity: 0.65;
+      }
+    }
+
+    .shears {
+      position: absolute;
+      width: 82px;
+      height: 42px;
+      z-index: 8;
+      animation: shearMove 8s ease-in-out infinite;
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.28));
+    }
+
+    .shears::before,
+    .shears::after {
+      content: "";
+      position: absolute;
+      width: 66px;
+      height: 4px;
+      background: #d8c78f;
+      left: 12px;
+      top: 18px;
+      border-radius: 999px;
+      transform-origin: 8px center;
+    }
+
+    .shears::before {
+      animation: snipTop 0.7s ease-in-out infinite;
+    }
+
+    .shears::after {
+      animation: snipBottom 0.7s ease-in-out infinite;
+    }
+
+    .handle {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 3px solid #1a1d17;
+      border-radius: 50%;
+      left: 0;
+      top: 8px;
+    }
+
+    @keyframes snipTop {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    @keyframes snipBottom {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-3deg); }
+    }
+
+    @keyframes shearMove {
+      0% { left: 2%; top: 4%; transform: rotate(-8deg); }
+      16% { left: 20%; top: -2%; transform: rotate(7deg); }
+      32% { left: 41%; top: 7%; transform: rotate(-4deg); }
+      48% { left: 63%; top: 0%; transform: rotate(8deg); }
+      64% { left: 79%; top: 12%; transform: rotate(-6deg); }
+      82% { left: 34%; top: 2%; transform: rotate(5deg); }
+      100% { left: 2%; top: 4%; transform: rotate(-8deg); }
+    }
+
+    .cuttings {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .cutting {
+      position: absolute;
+      width: 3px;
+      height: 18px;
+      background: #8fa96b;
+      border-radius: 999px;
+      opacity: 0;
+      animation: cuttingFall 4s ease-in-out infinite;
+      animation-delay: var(--d);
+    }
+
+    @keyframes cuttingFall {
+      0%, 40% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+      }
+      52% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(120px) translateX(-25px) rotate(150deg);
+      }
+    }
+
+    .tagline {
+      margin-top: 1.6rem;
+      color: #d7c39d;
+      font-family: Georgia, serif;
+      font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+      font-style: italic;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 1s forwards;
+    }
+
+    .launch-date {
+      margin-top: 0.8rem;
+      color: rgba(238,230,211,0.82);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.34em;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 1.3s forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .leaf {
+      position: absolute;
+      width: 7px;
+      height: 12px;
+      background: #a8bc82;
+      border-radius: 80% 0 80% 0;
+      opacity: 0;
+      animation: leafFall 4s ease infinite;
+    }
+
+    .leaf:nth-child(1) { left: 42%; top: 30%; animation-delay: 0.5s; }
+    .leaf:nth-child(2) { left: 53%; top: 38%; animation-delay: 1.3s; }
+    .leaf:nth-child(3) { left: 60%; top: 29%; animation-delay: 2s; }
+    .leaf:nth-child(4) { left: 47%; top: 47%; animation-delay: 2.8s; }
+
+    @keyframes leafFall {
+      0% { opacity: 0; transform: translateY(0) rotate(0); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(210px) translateX(-45px) rotate(190deg); }
+    }
+
+    section {
+      padding: 8rem 8vw;
+    }
+
+    .intro {
+      text-align: center;
+      background: var(--cream);
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.5rem, 6vw, 6rem);
+      font-weight: 400;
+      color: var(--green);
+      letter-spacing: -0.05em;
+      margin-bottom: 2rem;
+    }
+
+    .intro p {
+      max-width: 730px;
+      margin: auto;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #394236;
+    }
+
+    .mission {
+      background: #f6f0e3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .mission-card {
+      border: 1px solid rgba(36,55,43,0.18);
+      padding: 3rem;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.28);
+    }
+
+    .mission-card p,
+    .value p {
+      line-height: 1.8;
+      color: #3b4539;
+    }
+
+    .value {
+      padding: 1.4rem 0;
+      border-bottom: 1px solid rgba(36,55,43,0.18);
+    }
+
+    .value span {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+
+    .contact {
+      background: var(--green);
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: var(--cream);
+    }
+
+    form {
+      max-width: 620px;
+      margin: 3rem auto 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1px solid rgba(238,230,211,0.3);
+      background: transparent;
+      color: var(--cream);
+      border-radius: 999px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    textarea {
+      border-radius: 24px;
+      min-height: 130px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(238,230,211,0.6);
+    }
+
+    button {
+      justify-self: center;
+      padding: 1rem 2.4rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--sand);
+      color: var(--green);
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--green);
+      color: rgba(238,230,211,0.65);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 1s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 800px) {
+      .nav {
+        padding: 1.2rem;
+      }
+
+      .nav div:last-child {
+        display: none;
+      }
+
+      .mission {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 6rem 1.5rem;
+      }
+
+      .shears {
+        transform: scale(0.75);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <div>breath</div>
+    <div>
+      <a href="#mission">Mission</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+    <div class="leaf"></div>
+
+    <div class="hero-content">
+      <div class="grass-wrap">
+        <h1 class="hedge-word">breath</h1>
+
+        <div class="grass-blades" id="grassBlades"></div>
+
+        <div class="shears">
+          <div class="handle"></div>
+        </div>
+
+        <div class="cuttings" id="cuttings"></div>
+      </div>
+
+      <p class="tagline">cutting out the harmful parts of activewear</p>
+      <p class="launch-date">Launching Summer 2026</p>
+    </div>
+  </header>
+
+  <section class="intro reveal">
+    <h2>Movement, refined.</h2>
+    <p>
+      Breath is a sustainable sportswear house created for people who care about
+      performance, elegance and the materials touching their skin. Minimal,
+      technical and considered — without harsh fibres, careless chemicals or loud design.
+    </p>
+  </section>
+
+  <section class="mission reveal" id="mission">
+    <div>
+      <h2>Our mission</h2>
+      <div class="mission-card">
+        <p>
+          We are building activewear that feels clean, looks timeless and respects
+          the environment it comes from. Every piece is designed around lower-impact
+          fibres, responsible production, subtle luxury and everyday movement.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <div class="value">
+        <span>01</span>
+        <p>Natural-feeling performance fabrics chosen with care.</p>
+      </div>
+      <div class="value">
+        <span>02</span>
+        <p>No unnecessary chemical finishes or over-engineered waste.</p>
+      </div>
+      <div class="value">
+        <span>03</span>
+        <p>Quiet, lasting design instead of trend-led activewear.</p>
+      </div>
+      <div class="value">
+        <span>04</span>
+        <p>Made for training, travelling and living well.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact reveal" id="contact">
+    <h2>Stay close.</h2>
+    <p>For early access, collaborations or launch updates.</p>
+
+    <form>
+      <input type="text" placeholder="Name" />
+      <input type="email" placeholder="Email" />
+      <textarea placeholder="Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    breath — sustainable activewear
+  </footer>
+
+  <script>
+    const grassContainer = document.getElementById("grassBlades");
+    const cuttingsContainer = document.getElementById("cuttings");
+
+    for (let i = 0; i < 160; i++) {
+      const blade = document.createElement("div");
+      blade.className = "blade";
+      blade.style.left = Math.random() * 100 + "%";
+      blade.style.bottom = 8 + Math.random() * 42 + "%";
+      blade.style.setProperty("--h", 14 + Math.random() * 42 + "px");
+      blade.style.setProperty("--r", -18 + Math.random() * 36 + "deg");
+      blade.style.setProperty("--d", Math.random() * 4.8 + "s");
+      grassContainer.appendChild(blade);
+    }
+
+    for (let i = 0; i < 22; i++) {
+      const cutting = document.createElement("div");
+      cutting.className = "cutting";
+      cutting.style.left = 5 + Math.random() * 90 + "%";
+      cutting.style.top = 2 + Math.random() * 28 + "%";
+      cutting.style.setProperty("--d", Math.random() * 4 + "s");
+      cuttingsContainer.appendChild(cutting);
+    }
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.18 });
+
+    reveals.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
